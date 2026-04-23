@@ -1,0 +1,15 @@
+/* Hyperspeed背景样式 */
+#hyperspeed-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    background: transparent;
+}
+
+#hyperspeed-bg canvas {
+    display: block;
+}

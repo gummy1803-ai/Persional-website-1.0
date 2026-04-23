@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN" style="background-color: #0f0f23;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简历网站</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="Hyperspeed.css">
+    <link rel="stylesheet" href="Galaxy.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/postprocessing@6.28.7/build/postprocessing.min.js"></script>
+</head>
+<body style="background-color: #0f0f23;">
+    <!-- Galaxy背景 -->
+    <div id="galaxy-bg"></div>
+    <!-- Hyperspeed背景 -->
+    <div id="hyperspeed-bg"></div>
+    <!-- 编辑模式密码输入 -->
+    <div id="edit-mode-modal" class="modal">
+        <div class="modal-content">
+            <h3>编辑模式</h3>
+            <p>请输入密码进入编辑模式</p>
+            <input type="password" id="edit-password" placeholder="输入密码">
+            <div class="modal-buttons">
+                <button id="cancel-edit">取消</button>
+                <button id="submit-edit">确定</button>
+            </div>
+            <p id="password-error" class="error-message"></p>
+        </div>
+    </div>
+
+    <!-- 编辑模式工具栏 -->
+    <div id="edit-toolbar" class="edit-toolbar">
+        <div class="container">
+            <div class="toolbar-left">
+                <span>编辑模式</span>
+            </div>
+            <div class="toolbar-right">
+                <button id="save-changes">保存更改</button>
+                <button id="exit-edit">退出编辑</button>
+            </div>
+        </div>
+    </div>
+    <!-- 导航栏 -->
+    <nav id="navbar" class="navbar">
+        <div class="container">
+            <a href="#home" class="logo">个人简历</a>
+            <div class="nav-links">
+                <a href="#home">首页</a>
+                <a href="#about">关于我</a>
+                <a href="#experience">工作经历</a>
+                <a href="#education">教育背景</a>
+                <a href="#skills">技能</a>
+                <a href="#projects">作品集</a>
+                <button id="enter-edit-mode" class="btn secondary">编辑模式</button>
+            </div>
+            <div class="mobile-menu">
+                <button id="menu-toggle"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页/个人简介 -->
+    <section id="home" class="home">
+        <div class="container">
+            <div class="profile">
+                <div class="profile-img">
+                    <img id="profile-image" src="证件照.png" alt="个人头像">
+                    <input type="file" id="image-upload" class="image-upload" accept="image/*">
+                    <label for="image-upload" class="image-upload-label">
+                        <i class="fas fa-camera"></i>
+                        <span>更换头像</span>
+                    </label>
+                </div>
+                <div class="profile-info">
+                    <h1>许家铭</h1>
+                    <h2>电气工程及其自动化专业学生</h2>
+                    <div class="profile-meta">
+                        <span><i class="fas fa-envelope"></i> 15860322726@163.com</span>
+                        <span><i class="fas fa-phone"></i> 15860322726</span>
+                        <span><i class="fas fa-birthday-cake"></i> 2007年4月</span>
+                        <span><i class="fas fa-id-card"></i> 团员</span>
+                        <span><i class="fas fa-map-marker-alt"></i> 武夷学院</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>关于我</h2>
+            <div class="about-grid">
+                <!-- 个人评价 -->
+                <div class="about-card">
+                    <h3><i class="fas fa-user"></i> 个人评价</h3>
+                    <p>1. 本人目标意识强烈，行事沉稳干练，具备极强的责任心与执行力，擅长统筹规划多项事务、合理分配时间与资源，面对复杂任务能快速梳理逻辑、拆解目标并高效落地，在校园工作与实践项目中积累了扎实的组织管理与问题处理经验，做事严谨细致、注重结果闭环。</p>
+                    <p>2. 性格开朗热忱，沟通协调能力突出，同理心强且善于倾听，能够敏锐捕捉他人需求与团队氛围变化，擅长凝聚团队共识、调动成员积极性，妥善协调多方关系、化解协作矛盾，在集体中具备天然的号召力与亲和力，能有效推动团队目标高效达成。</p>
+                    <p>3. 始终保持主动学习、持续精进的进取心态，思维灵活开阔，乐于接受新挑战、适应新环境，面对困难不推诿、不退缩，具备较强的抗压能力与复盘意识；兼具务实落地能力与创新思考视角，能够快速适配不同岗位需求，持续为团队创造正向价值。</p>
+                </div>
+                <!-- MBTI -->
+                <div class="about-card">
+                    <h3><i class="fas fa-brain"></i> MBTI</h3>
+                    <div class="nbti-content">
+                        <div class="nbti-type">
+                            <span class="nbti-label">性格类型：</span>
+                            <span class="nbti-value">ENFJ</span>
+                        </div>
+                        <div class="nbti-description">
+                            <h4>核心特征</h4>
+                            <p>ENFJ（外向E-直觉N-情感F-判断J）作为极具感染力的"主人公型"人格，核心优势鲜明：天生拥有卓越的共情力、领导力与沟通表达能力，善于洞察他人潜能与深层需求，擅长以清晰愿景凝聚团队、以正向激励带动伙伴，具备极强的团队引领与人才赋能意识；做事有规划、重逻辑、讲效率，决策时兼顾全局利益与人文关怀，既能精准把控目标方向，又能妥善处理人际协作细节；性格热忱包容、责任感极强，乐于主动承担统筹协调、沟通对接类工作，在团队中往往是凝聚力核心与方向引领者，高度适配管理统筹、活动策划、人际协调、客户对接等需要沟通力、号召力与责任心的岗位场景。</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- 星座 -->
+                <div class="about-card">
+                    <h3><i class="fas fa-star"></i> 星座</h3>
+                    <div class="zodiac-content">
+                        <div class="zodiac-icon">♈</div>
+                        <div class="zodiac-name">白羊座</div>
+                        <div class="zodiac-date">3月21日 - 4月19日</div>
+                        <div class="zodiac-description">
+                            <h4>核心性格特点</h4>
+                            <p>白羊座作为黄道第一星座，性格底色积极向上、优势突出：天生具备极强的开拓精神与行动力，为人真诚坦率、果敢直接，遇事不犹豫、不拖沓，面对新任务、新挑战敢于主动担当、迎难而上，具备敢闯敢拼的进取意识与竞争意识；精力充沛、乐观开朗，自带正向感染力，能够快速带动身边氛围、提振团队士气；责任心强、做事专注，对待工作认真负责、执行力拉满，不畏惧压力与困难，具备越挫越勇的坚韧特质，同时拥有天然的领导力与集体荣誉感，擅长主动牵头推进事务、统筹协调集体工作，适配各类需要开拓进取、高效执行、统筹引领的岗位需求。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="social-qr-codes">
+                <h3>扫码关注</h3>
+                <div class="qr-codes-grid">
+                    <div class="qr-code-item">
+                        <div class="qr-code-img">
+                            <img id="wechat-qr" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2Y1ZjVmNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOTk5Ij7lm77uiIfC+/88PC90ZXh0Pjwvc3ZnPg==" alt="微信二维码">
+                            <input type="file" id="wechat-upload" class="qr-upload" accept="image/*">
+                            <label for="wechat-upload" class="qr-upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </label>
+                        </div>
+                        <span class="qr-label">微信</span>
+                    </div>
+                    <div class="qr-code-item">
+                        <div class="qr-code-img">
+                            <img id="qq-qr" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2Y1ZjVmNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOTk5Ij7lm77uiIfC+/88PC90ZXh0Pjwvc3ZnPg==" alt="QQ二维码">
+                            <input type="file" id="qq-upload" class="qr-upload" accept="image/*">
+                            <label for="qq-upload" class="qr-upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </label>
+                        </div>
+                        <span class="qr-label">QQ</span>
+                    </div>
+                    <div class="qr-code-item">
+                        <div class="qr-code-img">
+                            <img id="douyin-qr" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2Y1ZjVmNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOTk5Ij7lm77uiIfC+/88PC90ZXh0Pjwvc3ZnPg==" alt="抖音二维码">
+                            <input type="file" id="douyin-upload" class="qr-upload" accept="image/*">
+                            <label for="douyin-upload" class="qr-upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </label>
+                        </div>
+                        <span class="qr-label">抖音</span>
+                    </div>
+                    <div class="qr-code-item">
+                        <div class="qr-code-img">
+                            <img id="xiaohongshu-qr" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2Y1ZjVmNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOTk5Ij7lm77uiIfC+/88PC90ZXh0Pjwvc3ZnPg==" alt="小红书二维码">
+                            <input type="file" id="xiaohongshu-upload" class="qr-upload" accept="image/*">
+                            <label for="xiaohongshu-upload" class="qr-upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </label>
+                        </div>
+                        <span class="qr-label">小红书</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工作经历 -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <h2>经历展示</h2>
+
+            <!-- 校园经历 -->
+            <div class="experience-category">
+                <h3 class="category-title">
+                    <i class="fas fa-graduation-cap"></i> 校园经历
+                    <button class="add-experience-btn" onclick="addExperience('campus')" title="添加经历">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </h3>
+                <div class="experience-list" id="campus-experiences">
+                </div>
+            </div>
+
+            <!-- 竞赛经历 -->
+            <div class="experience-category">
+                <h3 class="category-title">
+                    <i class="fas fa-trophy"></i> 竞赛经历
+                    <button class="add-experience-btn" onclick="addExperience('competition')" title="添加经历">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </h3>
+                <div class="experience-list" id="competition-experiences">
+                </div>
+            </div>
+
+            <!-- 实习经历 -->
+            <div class="experience-category">
+                <h3 class="category-title">
+                    <i class="fas fa-briefcase"></i> 实习经历
+                    <button class="add-experience-btn" onclick="addExperience('internship')" title="添加经历">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </h3>
+                <div class="experience-list" id="internship-experiences">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 教育背景 -->
+    <section id="education" class="education">
+        <div class="container">
+            <h2>教育背景</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>电气工程及其自动化</h3>
+                        <h4>武夷学院</h4>
+                        <p class="period">2025年9月 - 至今</p>
+                        <p>本科在读，机电工程学院</p>
+                        <p>政治面貌：团员</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能 -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2>技能</h2>
+
+            <!-- 技术技能 -->
+            <div class="skill-category">
+                <h3 class="category-title">
+                    <i class="fas fa-code"></i> 技术技能
+                    <button class="add-skill-btn" onclick="addSkill('tech')" title="添加技能">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </h3>
+                <div class="skills-grid" id="tech-skills">
+                    <div class="skill-card editable-content" data-type="tech">
+                        <div class="skill-icon">
+                            <i class="fas fa-file-word"></i>
+                        </div>
+                        <div class="skill-info">
+                            <h4 contenteditable="true">Word</h4>
+                            <p contenteditable="true">熟练使用Microsoft Word进行文档编辑、排版和格式化</p>
+                        </div>
+                        <button class="delete-skill-btn" onclick="deleteSkill(this)" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="skill-card editable-content" data-type="tech">
+                        <div class="skill-icon">
+                            <i class="fas fa-file-excel"></i>
+                        </div>
+                        <div class="skill-info">
+                            <h4 contenteditable="true">Excel</h4>
+                            <p contenteditable="true">熟练使用Microsoft Excel进行数据处理、公式计算和图表制作</p>
+                        </div>
+                        <button class="delete-skill-btn" onclick="deleteSkill(this)" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="skill-card editable-content" data-type="tech">
+                        <div class="skill-icon">
+                            <i class="fas fa-file-powerpoint"></i>
+                        </div>
+                        <div class="skill-info">
+                            <h4 contenteditable="true">PPT</h4>
+                            <p contenteditable="true">熟练使用Microsoft PowerPoint制作演示文稿和幻灯片</p>
+                        </div>
+                        <button class="delete-skill-btn" onclick="deleteSkill(this)" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="skill-card editable-content" data-type="tech">
+                        <div class="skill-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="skill-info">
+                            <h4 contenteditable="true">Trae</h4>
+                            <p contenteditable="true">熟练使用Trae AI工具进行代码生成、内容创作和问题解决</p>
+                        </div>
+                        <button class="delete-skill-btn" onclick="deleteSkill(this)" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 软技能 -->
+            <div class="skill-category">
+                <h3 class="category-title">
+                    <i class="fas fa-users"></i> 软技能
+                    <button class="add-skill-btn" onclick="addSkill('soft')" title="添加技能">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </h3>
+                <div class="skills-grid" id="soft-skills">
+                </div>
+            </div>
+
+            <!-- 语言能力 -->
+            <div class="skill-category">
+                <h3 class="category-title">
+                    <i class="fas fa-language"></i> 语言能力
+                    <button class="add-skill-btn" onclick="addSkill('language')" title="添加技能">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </h3>
+                <div class="skills-grid" id="language-skills">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品集 -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2>作品集</h2>
+
+            <div class="projects-grid" id="projects-list">
+            </div>
+
+            <!-- 添加作品按钮 -->
+            <div class="add-project-container">
+                <button class="add-project-btn" onclick="showAddProjectOptions()">
+                    <i class="fas fa-plus"></i> 添加作品
+                </button>
+                <div class="add-project-options" id="addProjectOptions">
+                    <button onclick="addProject('image')">
+                        <i class="fas fa-image"></i> 图片
+                    </button>
+                    <button onclick="addProject('link')">
+                        <i class="fas fa-link"></i> 链接
+                    </button>
+                    <button onclick="addProject('ppt')">
+                        <i class="fas fa-file-powerpoint"></i> PPT
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 个人简历网站. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="LoginAnimation.js"></script>
+    <script src="script.js"></script>
+    <script src="qrCodes.js"></script>
+    <script src="GalaxyBackground.js"></script>
+</body>
+</html>
